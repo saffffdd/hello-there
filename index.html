@@ -1,59 +1,30 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#111311">
-  <meta name="description" content="Organize seu Beach Tennis com sorteios justos, rotação automática e histórico de partidas.">
-  <title>Rei da Quadra — Beach Tennis</title>
-  <link rel="manifest" href="./manifest.json">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23c8f169'/%3E%3Ctext x='50' y='68' font-size='54' text-anchor='middle' font-family='Arial' font-weight='bold' fill='%23111311'%3ER%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="./styles.css">
-  <script defer src="./rotation.js"></script>
-  <script defer src="./app.js"></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B0D12"><meta name="description" content="NexusOps — operação, funil e colaboração em um só lugar.">
+<title>NexusOps — Operação sem fricção</title>
+<link rel="manifest" href="./manifest.json"><link rel="icon" href="./icon.svg"><link rel="stylesheet" href="./styles.css">
+<script src="https://unpkg.com/lucide@latest"></script><script defer src="./app.js"></script>
 </head>
 <body>
-  <div class="app-shell">
-    <aside class="sidebar">
-      <a class="brand" href="#" data-view="home" aria-label="Rei da Quadra, início">
-        <span class="brand-mark">R<span>Q</span></span>
-        <span class="brand-copy"><strong>REI DA QUADRA</strong><small>BEACH TENNIS</small></span>
-      </a>
-      <div class="sidebar-label">MENU</div>
-      <nav class="side-nav" aria-label="Navegação principal">
-        <button data-view="home" class="nav-item active"><span>⌂</span> Início</button>
-        <button data-view="court" class="nav-item"><span>▦</span> Quadra</button>
-        <button data-view="reserve" class="nav-item"><span>⇄</span> Reserva <b id="reserve-count-nav">0</b></button>
-        <button data-view="history" class="nav-item"><span>◷</span> Histórico</button>
-        <button data-view="players" class="nav-item"><span>♙</span> Jogadores</button>
-        <button data-view="settings" class="nav-item"><span>⚙</span> Configurações</button>
-      </nav>
-      <div class="sidebar-bottom">
-        <span class="live-dot"></span><span>Seus dados salvos neste dispositivo</span>
-        <small id="sync-label">Modo local</small>
-      </div>
-    </aside>
-    <main class="main-area">
-      <header class="topbar">
-        <button class="mobile-brand" data-view="home"><span class="brand-mark">R<span>Q</span></span><strong>REI DA QUADRA</strong></button>
-        <div class="topbar-context"><span class="eyebrow">BEACH TENNIS / GESTÃO DE JOGO</span><span id="topbar-session">Bora jogar?</span></div>
-        <div class="topbar-actions">
-          <span class="status-pill"><span class="live-dot"></span><span id="top-status">Pronto para jogar</span></span>
-          <button class="icon-button" id="install-button" title="Instalar aplicativo" aria-label="Instalar aplicativo" hidden>↓</button>
-        </div>
-      </header>
-      <section id="view-root" class="view-root" aria-live="polite"></section>
-      <footer class="app-footer"><span>REI DA QUADRA <span class="footer-dot">•</span> FEITO PARA QUEM VIVE O JOGO</span><span id="storage-note">Modo local · salvo neste navegador</span></footer>
-    </main>
-  </div>
-  <nav class="bottom-nav" aria-label="Navegação móvel">
-    <button data-view="court"><span>▦</span><small>Quadra</small></button>
-    <button data-view="reserve"><span>⇄</span><small>Reserva</small></button>
-    <button data-view="history"><span>◷</span><small>Histórico</small></button>
-    <button data-view="players"><span>♙</span><small>Jogadores</small></button>
-    <button data-view="settings"><span>⚙</span><small>Ajustes</small></button>
-  </nav>
-  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
-  <dialog id="app-dialog" class="app-dialog"><div id="dialog-content"></div></dialog>
-</body>
-</html>
+<div class="app">
+<aside class="sidebar">
+<a class="brand" href="#" data-view="funnel"><span class="brand-icon"><i data-lucide="workflow"></i></span><span>Nexus<span>Ops</span><small>WORKSPACE</small></span></a>
+<div class="workspace-switch"><span class="workspace-avatar">N</span><span><b>Meu Workspace</b><small>Plano compartilhado</small></span><i data-lucide="chevrons-up-down"></i></div>
+<div class="nav-label">ESPAÇO DE TRABALHO</div>
+<nav class="side-nav">
+<button class="nav-link active" data-view="funnel"><i data-lucide="kanban"></i> Funil <kbd>1</kbd></button>
+<button class="nav-link" data-view="scripts"><i data-lucide="file-text"></i> Cofre de scripts</button>
+<button class="nav-link" data-view="notes"><i data-lucide="notebook-pen"></i> Notas</button>
+</nav>
+<div class="sidebar-bottom"><div class="sync-state"><span class="pulse"></span><span id="sync-label">Salvo neste dispositivo</span></div><button class="profile-row" id="profile-button"><span class="avatar me">C</span><span><b id="profile-name">Você</b><small id="profile-email">Modo demonstração</small></span><i data-lucide="settings-2"></i></button></div>
+</aside>
+<main class="main">
+<header class="topbar"><div class="mobile-brand"><span class="brand-icon"><i data-lucide="workflow"></i></span><b>Nexus<span>Ops</span></b></div><div class="breadcrumbs">Workspace <i data-lucide="chevron-right"></i> <b id="crumb">Funil</b></div><div class="top-actions"><span class="online-pill"><span class="pulse"></span><span id="presence-label">Modo local</span></span><button class="icon-btn" id="invite-button" title="Convidar sócio"><i data-lucide="user-plus"></i></button><button class="avatar me top-avatar" id="top-profile">C</button></div></header>
+<section id="view-root" class="view-root"></section>
+</main>
+</div>
+<nav class="mobile-nav"><button class="mobile-nav-item active" data-view="funnel"><i data-lucide="kanban"></i><small>Funil</small></button><button class="mobile-nav-item" data-view="scripts"><i data-lucide="file-text"></i><small>Scripts</small></button><button class="capture-fab" id="quick-capture"><i data-lucide="plus"></i><small>Captura</small></button><button class="mobile-nav-item" data-view="notes"><i data-lucide="notebook-pen"></i><small>Notas</small></button><button class="mobile-nav-item" id="mobile-more"><i data-lucide="menu"></i><small>Mais</small></button></nav>
+<div id="overlay-root"></div><div id="toast-root" class="toast-root" aria-live="polite"></div>
+</body></html>
