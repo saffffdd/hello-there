@@ -53,3 +53,7 @@ node tests/rotation.test.js
 ## Publicação
 
 Publique pelo Lovable após sincronizar as alterações e concluir a configuração do backend. A integração com o banco deve ser validada no ambiente publicado, em dois navegadores/dispositivos, antes de usar como fonte oficial dos jogos.
+
+
+## Limitações da versão publicada
+A versão atual é um protótipo funcional com armazenamento local. Ela ainda não autentica usuários nem sincroniza alterações entre dispositivos. O SQL é a base inicial do backend, não uma integração concluída. O convite por e-mail e a aceitação segura de convites precisam ser implementados no servidor (Edge Function) antes de uso com dados reais.
